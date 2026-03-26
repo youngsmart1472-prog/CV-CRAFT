@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Templates - CVCraft | Professional CV Templates</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      background: #f5f7fa;
+      overflow-x: hidden;
+    }
+
+    /* ========== DEEP BLUE NAVBAR ========== */
+    .navbar {
+      background: #0A1C3D !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 0.7rem 0;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white !important;
+      font-weight: 800;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-brand i {
+      font-size: 1.7rem;
+      color: #4A9EFF;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      font-size: 1rem;
+      color: white !important;
+      margin: 0 0.2rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link i {
+      margin-right: 8px;
+      color: #4A9EFF;
+    }
+
+    .nav-link:hover {
+      background: rgba(74, 158, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background: rgba(74, 158, 255, 0.25);
+      font-weight: 700;
+    }
+
+    .btn-create-cv-nav {
+      background: white;
+      color: #0A1C3D !important;
+      border-radius: 50px;
+      padding: 0.6rem 1.8rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-create-cv-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-toggler {
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: transparent;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    @media (max-width: 992px) {
+      .navbar-collapse {
+        background: #0A1C3D;
+        border-radius: 16px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      .btn-create-cv-nav {
+        margin: 0.5rem 0;
+        justify-content: center;
+        width: 100%;
+      }
+    }
+
+    /* ========== TEMPLATES PAGE SECTION ========== */
+    .templates-section {
+      background: linear-gradient(135deg, #0A1C3D 0%, #12315E 30%, #E6EDF8 70%, #FFFFFF 100%);
+      padding: 120px 0 80px;
+      min-height: 100vh;
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .page-badge {
+      display: inline-block;
+      background: rgba(215, 218, 223, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 8px 24px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .page-badge span {
+      color: #0A1C3D;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .page-badge i {
+      margin-right: 8px;
+      color: #0A1C3D;
+    }
+
+    .page-title {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 15px;
+    }
+
+    .page-description {
+      font-size: 1.1rem;
+      color: #4a5568;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Template Cards */
+    .template-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      height: 100%;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .template-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 45px rgba(10, 28, 61, 0.15);
+    }
+
+    /* Template Preview Area */
+    .template-preview {
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid rgba(10, 28, 61, 0.08);
+    }
+
+    .template-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, rgba(10, 28, 61, 0.08), rgba(30, 58, 111, 0.08));
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      transition: all 0.3s ease;
+    }
+
+    .template-card:hover .template-icon {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, rgba(10, 28, 61, 0.12), rgba(30, 58, 111, 0.12));
+    }
+
+    .template-icon i {
+      font-size: 3.5rem;
+      color: #0A1C3D;
+    }
+
+    .template-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0A1C3D;
+      margin-bottom: 10px;
+    }
+
+    .template-desc {
+      font-size: 0.9rem;
+      color: #6c757d;
+      margin-bottom: 0;
+    }
+
+    /* Template Features */
+    .template-features {
+      padding: 20px 25px 25px;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+
+    .feature-list li {
+      padding: 8px 0;
+      color: #4a5568;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-list li i {
+      color: #0A1C3D;
+      font-size: 0.8rem;
+      width: 20px;
+    }
+
+    .template-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .btn-use-template {
+      background: transparent;
+      color: #0A1C3D;
+      border: 2px solid #0A1C3D;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-use-template:hover {
+      background: #0A1C3D;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Additional Features Row */
+    .templates-features {
+      margin-top: 70px;
+      padding: 50px 0 0;
+    }
+
+    .feature-box {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      height: 100%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(10, 28, 61, 0.1);
+    }
+
+    .feature-box-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, rgba(10, 28, 61, 0.1), rgba(30, 58, 111, 0.1));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .feature-box-icon i {
+      font-size: 2rem;
+      color: #0A1C3D;
+    }
+
+    .feature-box h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0A1C3D;
+      margin-bottom: 10px;
+    }
+
+    .feature-box p {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin: 0;
+    }
+
+    /* CTA Section */
+    .cta-box {
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      border-radius: 28px;
+      padding: 50px;
+      text-align: center;
+      margin-top: 70px;
+    }
+
+    .cta-box h3 {
+      color: white;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .cta-box p {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 25px;
+    }
+
+    .btn-cta {
+      background: white;
+      color: #0A1C3D;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      color: #0A1C3D;
+    }
+
+    /* Scroll to top button */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: #0A1C3D;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-5px);
+      background: #1E3A6F;
+    }
+
+    /* Footer */
+    .footer-section {
+      background: linear-gradient(135deg, #0A1C3D 0%, #12315E 40%, #E6EDF8 80%, #FFFFFF 100%);
+      padding: 60px 0 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .footer-brand-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .footer-description {
+      color: #4a5568;
+      max-width: 300px;
+    }
+
+    .footer-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0A1C3D;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #4a5568;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #0A1C3D;
+      transform: translateX(5px);
+      display: inline-block;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(10, 28, 61, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0A1C3D;
+      transition: all 0.3s;
+    }
+
+    .social-icon:hover {
+      background: #0A1C3D;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(10, 28, 61, 0.15);
+      margin-top: 40px;
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .templates-section {
+        padding: 100px 0 60px;
+      }
+      .page-title {
+        font-size: 2rem;
+      }
+      .template-card {
+        margin-bottom: 20px;
+      }
+      .footer-brand, .footer-description {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .footer-title {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .footer-links {
+        text-align: center;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+      .cta-box {
+        padding: 30px 20px;
+      }
+      .cta-box h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-file-alt"></i>
+      CVCraft
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="buildcv.html">Build CV</a></li>
+        <li class="nav-item"><a class="nav-link active" href="templates.html">Templates</a></li>
+      </ul>
+      <div>
+        <a href="buildcv.html" class="btn-create-cv-nav"><i class="fas fa-plus-circle"></i> Create CV</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Templates Page Section -->
+<section class="templates-section">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header" data-aos="fade-up">
+      <div class="page-badge">
+        <span><i class="fas fa-palette"></i> Choose Your Style</span>
+      </div>
+      <h1 class="page-title">Professional CV Templates</h1>
+      <p class="page-description">Select from our curated collection of professionally designed templates. Each template is ATS-friendly and fully customizable.</p>
+    </div>
+
+    <!-- Template Cards Row -->
+    <div class="row g-4">
+      <!-- Simple CV Template -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="template-card">
+          <div class="template-preview">
+            <div class="template-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <h3 class="template-name">Simple CV</h3>
+            <p class="template-desc">Clean & Minimalist Design</p>
+          </div>
+          <div class="template-features">
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> Clean, readable layout</li>
+              <li><i class="fas fa-check-circle"></i> Perfect for traditional industries</li>
+              <li><i class="fas fa-check-circle"></i> ATS-optimized format</li>
+              <li><i class="fas fa-check-circle"></i> Easy to customize</li>
+            </ul>
+            <span class="template-badge">Most Popular</span>
+            <a href="buildcv.html" class="btn-use-template mt-3">
+              Use This Template <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modern CV Template -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="template-card">
+          <div class="template-preview">
+            <div class="template-icon">
+              <i class="fas fa-layer-group"></i>
+            </div>
+            <h3 class="template-name">Modern CV</h3>
+            <p class="template-desc">Contemporary & Stylish</p>
+          </div>
+          <div class="template-features">
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> Modern two-column layout</li>
+              <li><i class="fas fa-check-circle"></i> Bold typography</li>
+              <li><i class="fas fa-check-circle"></i> Perfect for creative roles</li>
+              <li><i class="fas fa-check-circle"></i> Eye-catching design</li>
+            </ul>
+            <span class="template-badge">Trending</span>
+            <a href="buildcv.html" class="btn-use-template mt-3">
+              Use This Template <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional CV Template -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="template-card">
+          <div class="template-preview">
+            <div class="template-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <h3 class="template-name">Professional CV</h3>
+            <p class="template-desc">Executive & Corporate Style</p>
+          </div>
+          <div class="template-features">
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> Sophisticated layout</li>
+              <li><i class="fas fa-check-circle"></i> Perfect for senior roles</li>
+              <li><i class="fas fa-check-circle"></i> Emphasis on achievements</li>
+              <li><i class="fas fa-check-circle"></i> Executive-level design</li>
+            </ul>
+            <span class="template-badge">Premium</span>
+            <a href="buildcv.html" class="btn-use-template mt-3">
+              Use This Template <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Template Features -->
+    <div class="templates-features">
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-box">
+            <div class="feature-box-icon">
+              <i class="fas fa-magic"></i>
+            </div>
+            <h4>Easy Customization</h4>
+            <p>Modify colors, fonts, and layout to match your personal brand</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="feature-box">
+            <div class="feature-box-icon">
+              <i class="fas fa-file-pdf"></i>
+            </div>
+            <h4>PDF Export</h4>
+            <p>Download your CV as a high-quality PDF with one click</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+          <div class="feature-box">
+            <div class="feature-box-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h4>ATS-Friendly</h4>
+            <p>All templates are optimized to pass applicant tracking systems</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Box -->
+    <div class="cta-box" data-aos="fade-up" data-aos-delay="700">
+      <h3>Ready to Create Your Professional CV?</h3>
+      <p>Choose a template and start building your CV in minutes. It's free to get started!</p>
+      <a href="buildcv.html" class="btn-cta">
+        Start Building Now <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">
+          <div class="footer-logo-icon"><i class="fas fa-file-alt"></i></div>
+          <span class="footer-brand-text">CVCraft</span>
+        </div>
+        <p class="footer-description">Create professional, ATS-friendly resumes in minutes. Trusted by thousands worldwide.</p>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="buildcv.html">Build CV</a></li>
+          <li><a href="templates.html">Templates</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-12">
+        <h4 class="footer-title">Connect With Us</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">© 2026 CVCraft. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTopBtn" class="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS animations
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Navbar scroll effect
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      scrollBtn.classList.add('show');
+    } else {
+      scrollBtn.classList.remove('show');
+    }
+  });
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Add hover animation for template cards
+  const templateCards = document.querySelectorAll('.template-card');
+  templateCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Don't trigger if clicking on the button
+      if (!e.target.closest('.btn-use-template')) {
+        const useBtn = card.querySelector('.btn-use-template');
+        if (useBtn) {
+          window.location.href = useBtn.getAttribute('href');
+        }
+      }
+    });
+  });
+
+  console.log('✅ Templates page loaded');
+  console.log('✅ Simple, Modern, and Professional CV templates displayed');
+  console.log('✅ Animations and interactive features active');
+</script>
+</body>
+</html>

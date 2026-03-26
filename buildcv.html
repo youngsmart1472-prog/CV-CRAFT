@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build CV - CVCraft | Professional CV Builder</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <!-- Paystack Inline -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <!-- Google Fonts - Professional Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', 'Inter', sans-serif;
+      background: #f5f7fa;
+      overflow-x: hidden;
+    }
+
+    /* ========== DEEP BLUE NAVBAR ========== */
+    .navbar {
+      background: #0A1C3D !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 0.7rem 0;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white !important;
+      font-weight: 800;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-brand i {
+      font-size: 1.7rem;
+      color: #4A9EFF;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      font-size: 1rem;
+      color: white !important;
+      margin: 0 0.2rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link i {
+      margin-right: 8px;
+      color: #4A9EFF;
+    }
+
+    .nav-link:hover {
+      background: rgba(74, 158, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background: rgba(74, 158, 255, 0.25);
+      font-weight: 700;
+    }
+
+    .btn-create-cv-nav {
+      background: white;
+      color: #0A1C3D !important;
+      border-radius: 50px;
+      padding: 0.6rem 1.8rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-create-cv-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-toggler {
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: transparent;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    @media (max-width: 992px) {
+      .navbar-collapse {
+        background: #0A1C3D;
+        border-radius: 16px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      .btn-create-cv-nav {
+        margin: 0.5rem 0;
+        justify-content: center;
+        width: 100%;
+      }
+    }
+
+    /* ========== MAIN BUILD CV SECTION ========== */
+    .build-cv-section {
+      background: linear-gradient(135deg, #0A1C3D 0%, #12315E 30%, #E6EDF8 70%, #FFFFFF 100%);
+      padding: 120px 0 80px;
+      min-height: 100vh;
+    }
+
+    /* Form Styling */
+    .form-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      height: 100%;
+      border: 1px solid rgba(10, 28, 61, 0.1);
+    }
+
+    .form-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0A1C3D;
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #0A1C3D;
+      margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 12px;
+      border: 1px solid #e0e4e8;
+      padding: 12px 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #0A1C3D;
+      box-shadow: 0 0 0 3px rgba(10, 28, 61, 0.1);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Buttons */
+    .btn-download {
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 28, 61, 0.3);
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: #0A1C3D;
+      border: 2px solid #0A1C3D;
+      padding: 12px 24px;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-clear:hover {
+      background: #0A1C3D;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .price-text {
+      text-align: center;
+      margin-top: 15px;
+      color: #0A1C3D;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* ========== PROFESSIONAL CV PREVIEW - A4 DOCUMENT STYLE ========== */
+    .preview-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      height: 100%;
+      position: sticky;
+      top: 100px;
+    }
+
+    .preview-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0A1C3D;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #0A1C3D;
+    }
+
+    /* CV Preview Container - A4 Style */
+    .cv-preview-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+    }
+
+    #cv-preview {
+      background: white;
+      padding: 45px 40px;
+      font-family: 'Roboto', 'Arial', 'Helvetica Neue', sans-serif;
+      color: #2c3e4f;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    /* Professional CV Header */
+    .cv-header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e8ecef;
+    }
+
+    .cv-name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a2b3e;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      font-family: 'Roboto', 'Arial', sans-serif;
+    }
+
+    .cv-contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #5a6e7c;
+      line-height: 1.4;
+    }
+
+    .cv-contact-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Section Styling */
+    .cv-section {
+      margin-bottom: 28px;
+    }
+
+    .cv-section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a2b3e;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e8ecef;
+      text-transform: uppercase;
+    }
+
+    /* Professional Summary */
+    .cv-summary-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #3a4a5a;
+      margin-bottom: 0;
+      text-align: justify;
+    }
+
+    /* Work Experience & Education Items */
+    .cv-item {
+      margin-bottom: 20px;
+    }
+
+    .cv-item-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #1a2b3e;
+      margin-bottom: 4px;
+    }
+
+    .cv-item-subtitle {
+      font-weight: 500;
+      font-size: 13px;
+      color: #5a6e7c;
+      margin-bottom: 8px;
+    }
+
+    .cv-item-detail {
+      font-size: 13px;
+      color: #3a4a5a;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    /* Bullet Points for Experience */
+    .cv-bullet-list {
+      margin: 6px 0 0 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .cv-bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #3a4a5a;
+    }
+
+    .cv-bullet-list li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #1a2b3e;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* Education specific */
+    .education-degree {
+      font-weight: 700;
+      font-size: 14px;
+      color: #1a2b3e;
+      margin-bottom: 4px;
+    }
+
+    .education-institution {
+      font-size: 13px;
+      color: #5a6e7c;
+      margin-bottom: 4px;
+    }
+
+    .education-year {
+      font-size: 12px;
+      color: #7c8e9c;
+      margin-bottom: 0;
+    }
+
+    /* Skills Section - Clean Two-Column List */
+    .cv-skills-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 20px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cv-skills-list li {
+      font-size: 13px;
+      color: #3a4a5a;
+      padding: 4px 0 4px 16px;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    .cv-skills-list li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #1a2b3e;
+      font-weight: bold;
+    }
+
+    @media (max-width: 992px) {
+      .build-cv-section {
+        padding: 100px 0 60px;
+      }
+      .preview-card {
+        position: relative;
+        top: 0;
+        margin-top: 30px;
+      }
+      .cv-skills-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Scroll to top button */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: #0A1C3D;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Footer */
+    .footer-section {
+      background: linear-gradient(135deg, #0A1C3D 0%, #12315E 40%, #E6EDF8 80%, #FFFFFF 100%);
+      padding: 60px 0 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .footer-brand-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0A1C3D, #1E3A6F);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .footer-description {
+      color: #4a5568;
+      max-width: 300px;
+    }
+
+    .footer-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0A1C3D;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #4a5568;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #0A1C3D;
+      transform: translateX(5px);
+      display: inline-block;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(10, 28, 61, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0A1C3D;
+      transition: all 0.3s;
+    }
+
+    .social-icon:hover {
+      background: #0A1C3D;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(10, 28, 61, 0.15);
+      margin-top: 40px;
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .footer-brand, .footer-description {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .footer-title {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .footer-links {
+        text-align: center;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-file-alt"></i>
+      CVCraft
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="buildcv.html">Build CV</a></li>
+        <li class="nav-item"><a class="nav-link" href="templates.html">Templates</a></li>
+      </ul>
+      <div>
+        <a href="buildcv.html" class="btn-create-cv-nav"><i class="fas fa-plus-circle"></i> Create CV</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Build CV Section -->
+<section class="build-cv-section">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Left Side: Form -->
+      <div class="col-lg-6 col-12">
+        <div class="form-card">
+          <h2 class="form-title"><i class="fas fa-edit me-2"></i>Fill Your Details</h2>
+          <p class="text-muted mb-4">Complete the form below and see your CV update in real-time</p>
+          
+          <form id="cvForm">
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" placeholder="John Doe">
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="john@example.com">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" class="form-control" id="phone" placeholder="+1234567890">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <input type="text" class="form-control" id="address" placeholder="City, Country">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Professional Summary</label>
+              <textarea class="form-control" id="summary" placeholder="A brief overview of your professional background..."></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Education</label>
+              <textarea class="form-control" id="education" placeholder="Bachelor of Science in Business Administration&#10;University of Lagos, 2020-2024"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Work Experience</label>
+              <textarea class="form-control" id="experience" placeholder="Marketing Manager, ABC Corporation, 2022-Present&#10;• Led a team of 5 marketing specialists&#10;• Increased social media engagement by 45%&#10;Project Coordinator, XYZ Ltd, 2020-2022&#10;• Coordinated cross-functional teams for 10+ projects"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Skills</label>
+              <textarea class="form-control" id="skills" placeholder="Communication, Leadership, Problem-solving, Time Management, Teamwork, Adaptability, Customer Service, Critical Thinking, Project Management"></textarea>
+            </div>
+          </form>
+          
+          <div class="price-text">
+            <i class="fas fa-download me-1"></i> Download your CV for ₦1,000
+          </div>
+          <button class="btn-download" id="payButton">
+            <i class="fas fa-lock me-2"></i> Pay ₦1,000 & Download
+          </button>
+          <button class="btn-clear" id="clearButton">
+            <i class="fas fa-undo-alt me-2"></i> Clear All Fields
+          </button>
+        </div>
+      </div>
+      
+      <!-- Right Side: Professional CV Preview -->
+      <div class="col-lg-6 col-12">
+        <div class="preview-card">
+          <h3 class="preview-title"><i class="fas fa-eye me-2"></i>Live CV Preview</h3>
+          <div class="cv-preview-container">
+            <div id="cv-preview">
+              <!-- Dynamic professional CV preview will be injected here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">
+          <div class="footer-logo-icon"><i class="fas fa-file-alt"></i></div>
+          <span class="footer-brand-text">CVCraft</span>
+        </div>
+        <p class="footer-description">Create professional, ATS-friendly resumes in minutes. Trusted by thousands worldwide.</p>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="buildcv.html">Build CV</a></li>
+          <li><a href="templates.html">Templates</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-12">
+        <h4 class="footer-title">Connect With Us</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">© 2026 CVCraft. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTopBtn" class="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Get form elements
+  const fullNameInput = document.getElementById('fullName');
+  const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
+  const addressInput = document.getElementById('address');
+  const summaryInput = document.getElementById('summary');
+  const educationInput = document.getElementById('education');
+  const experienceInput = document.getElementById('experience');
+  const skillsInput = document.getElementById('skills');
+  const previewDiv = document.getElementById('cv-preview');
+
+  // Helper function to parse experience text into structured format with bullet points
+  function parseExperience(experienceText) {
+    if (!experienceText.trim()) {
+      return '<div class="cv-item-detail">No experience added</div>';
+    }
+    
+    const lines = experienceText.split('\n');
+    let html = '';
+    let currentJob = null;
+    
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      
+      // Check if line looks like a job title with company and dates (contains comma or dash)
+      if (line.includes(',') || line.includes('-')) {
+        // Close previous job if exists
+        if (currentJob) {
+          html += '</ul></div>';
+        }
+        
+        // Parse job title, company, dates
+        let title = line;
+        let company = '';
+        let dates = '';
+        
+        if (line.includes(',')) {
+          const parts = line.split(',');
+          title = parts[0].trim();
+          if (parts[1]) {
+            const rest = parts[1].trim();
+            if (rest.includes('-')) {
+              const dateParts = rest.split('-');
+              company = dateParts[0].trim();
+              dates = dateParts[1] ? dateParts[1].trim() : '';
+            } else {
+              company = rest;
+            }
+          }
+        } else if (line.includes('-')) {
+          const parts = line.split('-');
+          title = parts[0].trim();
+          dates = parts[1] ? parts[1].trim() : '';
+        }
+        
+        currentJob = { title, company, dates };
+        html += `<div class="cv-item">
+          <div class="cv-item-title">${escapeHtml(title)}</div>
+          <div class="cv-item-subtitle">${company ? escapeHtml(company) : ''}${company && dates ? ' | ' : ''}${dates ? escapeHtml(dates) : ''}</div>
+          <ul class="cv-bullet-list">`;
+      } else if (line.startsWith('•') || line.startsWith('-') || line.startsWith('*')) {
+        // Bullet point
+        const bulletText = line.substring(1).trim();
+        html += `<li>${escapeHtml(bulletText)}</li>`;
+      } else if (currentJob) {
+        // Regular description line (treat as bullet)
+        html += `<li>${escapeHtml(line)}</li>`;
+      } else {
+        // No current job, treat as standalone
+        html += `<div class="cv-item-detail">${escapeHtml(line)}</div>`;
+      }
+    }
+    
+    if (currentJob) {
+      html += '</ul></div>';
+    }
+    
+    return html || '<div class="cv-item-detail">No experience added</div>';
+  }
+  
+  // Helper function to parse education text
+  function parseEducation(educationText) {
+    if (!educationText.trim()) {
+      return '<div class="cv-item-detail">No education added</div>';
+    }
+    
+    const lines = educationText.split('\n');
+    let html = '';
+    
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      
+      // Try to parse degree, institution, year
+      let degree = line;
+      let institution = '';
+      let year = '';
+      
+      if (line.includes(',')) {
+        const parts = line.split(',');
+        degree = parts[0].trim();
+        if (parts[1]) {
+          const rest = parts[1].trim();
+          if (rest.match(/\d{4}/)) {
+            institution = rest.replace(/\d{4}.*/, '').trim();
+            year = rest.match(/\d{4}(?:-\d{4})?/)[0];
+          } else {
+            institution = rest;
+          }
+        }
+      } else if (line.match(/\d{4}/)) {
+        const match = line.match(/(.+?)\s+(\d{4}(?:-\d{4})?)/);
+        if (match) {
+          degree = match[1].trim();
+          year = match[2].trim();
+        }
+      }
+      
+      html += `<div class="cv-item">
+        <div class="education-degree">${escapeHtml(degree)}</div>
+        ${institution ? `<div class="education-institution">${escapeHtml(institution)}</div>` : ''}
+        ${year ? `<div class="education-year">${escapeHtml(year)}</div>` : ''}
+      </div>`;
+    }
+    
+    return html || '<div class="cv-item-detail">No education added</div>';
+  }
+  
+  // Helper function to parse skills into list
+  function parseSkills(skillsText) {
+    if (!skillsText.trim()) {
+      return '<ul class="cv-skills-list"><li>No skills added</li></ul>';
+    }
+    
+    const skills = skillsText.split(',').map(s => s.trim()).filter(s => s);
+    if (skills.length === 0) {
+      return '<ul class="cv-skills-list"><li>No skills added</li></ul>';
+    }
+    
+    let html = '<ul class="cv-skills-list">';
+    skills.forEach(skill => {
+      html += `<li>${escapeHtml(skill)}</li>`;
+    });
+    html += '</ul>';
+    
+    return html;
+  }
+  
+  // Helper function to escape HTML
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  // Function to update CV preview with professional layout
+  function updatePreview() {
+    const fullName = fullNameInput.value.trim() || 'Your Name';
+    const email = emailInput.value.trim() || 'email@example.com';
+    const phone = phoneInput.value.trim() || '+1234567890';
+    const address = addressInput.value.trim() || 'City, Country';
+    const summary = summaryInput.value.trim() || 'A dedicated professional with a strong background in delivering exceptional results. Proven ability to lead teams, solve complex problems, and drive organizational success. Committed to continuous growth and excellence.';
+    const educationHtml = parseEducation(educationInput.value);
+    const experienceHtml = parseExperience(experienceInput.value);
+    const skillsHtml = parseSkills(skillsInput.value);
+    
+    const previewHtml = `
+      <div class="cv-header">
+        <div class="cv-name">${escapeHtml(fullName)}</div>
+        <div class="cv-contact-info">
+          <span>📧 ${escapeHtml(email)}</span>
+          <span>📞 ${escapeHtml(phone)}</span>
+          <span>📍 ${escapeHtml(address)}</span>
+        </div>
+      </div>
+      
+      <div class="cv-section">
+        <div class="cv-section-title">Professional Summary</div>
+        <div class="cv-summary-text">${escapeHtml(summary)}</div>
+      </div>
+      
+      <div class="cv-section">
+        <div class="cv-section-title">Work Experience</div>
+        ${experienceHtml}
+      </div>
+      
+      <div class="cv-section">
+        <div class="cv-section-title">Education</div>
+        ${educationHtml}
+      </div>
+      
+      <div class="cv-section">
+        <div class="cv-section-title">Skills</div>
+        ${skillsHtml}
+      </div>
+    `;
+    
+    previewDiv.innerHTML = previewHtml;
+  }
+
+  // Add input event listeners to all form fields
+  const allInputs = [fullNameInput, emailInput, phoneInput, addressInput, summaryInput, educationInput, experienceInput, skillsInput];
+  allInputs.forEach(input => {
+    if (input) {
+      input.addEventListener('input', updatePreview);
+    }
+  });
+
+  // Clear form button
+  document.getElementById('clearButton').addEventListener('click', () => {
+    allInputs.forEach(input => {
+      if (input) input.value = '';
+    });
+    updatePreview();
+  });
+
+  // Initialize preview
+  updatePreview();
+
+  // ========== PAYSTACK INTEGRATION ==========
+  const AMOUNT = 100000; // ₦1000 in kobo
+  
+  function payAndDownload() {
+    const userEmail = emailInput.value.trim();
+    if (!userEmail) {
+      alert('Please enter your email address before downloading your CV.');
+      return;
+    }
+    
+    const paystackPublicKey = 'pk_test_d0a7b0c5e9f8a1b2c3d4e5f6a7b8c9d0e1f2a3b4';
+    
+    const handler = PaystackPop.setup({
+      key: paystackPublicKey,
+      email: userEmail,
+      amount: AMOUNT,
+      currency: 'NGN',
+      ref: 'CV_' + Math.floor((Math.random() * 1000000000) + 1),
+      callback: function(response) {
+        console.log('Payment successful. Reference: ' + response.reference);
+        downloadCV();
+      },
+      onClose: function() {
+        alert('Payment cancelled. Your CV was not downloaded.');
+      }
+    });
+    
+    handler.openIframe();
+  }
+  
+  // ========== DOWNLOAD CV AS PDF ==========
+  function downloadCV() {
+    const cvElement = document.getElementById('cv-preview');
+    if (!cvElement) {
+      alert('Error: Could not find CV preview element.');
+      return;
+    }
+    
+    const userName = fullNameInput.value.trim() || 'My-CV';
+    const fileName = `${userName.replace(/\s+/g, '_')}_CV.pdf`;
+    
+    const opt = {
+      margin: 0.5,
+      filename: fileName,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, letterRendering: true },
+      jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+    
+    const cloneElement = cvElement.cloneNode(true);
+    cloneElement.style.padding = '45px 40px';
+    cloneElement.style.backgroundColor = 'white';
+    cloneElement.style.width = '210mm';
+    cloneElement.style.margin = '0';
+    cloneElement.style.fontFamily = "'Roboto', 'Arial', sans-serif";
+    
+    cloneElement.style.position = 'absolute';
+    cloneElement.style.left = '-9999px';
+    cloneElement.style.top = '-9999px';
+    document.body.appendChild(cloneElement);
+    
+    html2pdf().set(opt).from(cloneElement).save()
+      .then(() => {
+        document.body.removeChild(cloneElement);
+        alert('CV downloaded successfully! 🎉');
+      })
+      .catch(err => {
+        document.body.removeChild(cloneElement);
+        console.error('PDF generation error:', err);
+        alert('Error generating PDF. Please try again.');
+      });
+  }
+  
+  const payButton = document.getElementById('payButton');
+  if (payButton) {
+    payButton.addEventListener('click', payAndDownload);
+  }
+  
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      scrollBtn.classList.add('show');
+    } else {
+      scrollBtn.classList.remove('show');
+    }
+  });
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  
+  console.log('✅ Build CV page loaded with professional CV preview');
+  console.log('✅ CV preview now looks like a real A4 document');
+  console.log('✅ Skills section displays both tech and non-tech skills');
+</script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CVCraft | Professional CV Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter for clean modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+
+<!-- ========== DEEP BLUE NAVBAR WITH WHITE TEXT ========== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <!-- Brand with icon -->
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-file-alt"></i>
+      CVCraft
+    </a>
+
+    <!-- Mobile Hamburger Menu Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Navbar Content -->
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <!-- Menu Items: Home, Build CV, Templates -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">
+            <i class="fas fa-home"></i> Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="buildcv.html" id="buildcv">
+            <i class="fas fa-file-alt"></i> Build CV
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="templates.html" id="templates">
+            <i class="fas fa-layer-group"></i> Templates
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Create CV Button on the right with link -->
+      <div>
+        <a href="buildcv.html" class="btn-create-cv" id="buildcv">
+          <i class="fas fa-plus-circle"></i> Create CV
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ========== HERO SECTION WITH DARK BLUE DOMINANT GRADIENT ========== -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Create a Professional CV <br>in Minutes
+      </h1>
+      <p class="hero-description">
+        Build stunning, ATS-friendly resumes that stand out to employers. Choose from professional templates, customize easily, and download as PDF instantly.
+      </p>
+      <div class="hero-buttons">
+        <a href="buildcv.html" class="btn-primary-hero" id="buildcv">
+          <i class="fas fa-plus-circle"></i> Create CV
+        </a>
+        <a href="templates.html" class="btn-secondary-hero" id="templates">
+          <i class="fas fa-palette"></i> View Templates
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ========== HOW IT WORKS SECTION WITH MIXED DARK BLUE & WHITE BACKGROUND ========== -->
+<section class="how-it-works">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-subtitle">
+        <i class="fas fa-rocket me-2"></i> Simple Process
+      </span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-description">
+        Create your professional CV in three simple steps. No design skills needed!
+      </p>
+    </div>
+
+    <!-- Three Steps in Columns -->
+    <div class="row g-4">
+      <!-- Step 1: Fill in Your Details -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-card connector">
+          <div class="step-number">1</div>
+          <div class="icon-container">
+            <i class="fas fa-user-edit"></i>
+          </div>
+          <h3 class="step-title">Fill in Your Details</h3>
+          <p class="step-description">
+            Enter your personal information, work experience, education, skills, and achievements. Our smart form guides you through each section with helpful tips.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2: Preview Your CV -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-card connector">
+          <div class="step-number">2</div>
+          <div class="icon-container">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3 class="step-title">Preview Your CV</h3>
+          <p class="step-description">
+            See your CV come to life in real-time. Choose from 12+ professional templates and customize colors, fonts, and layout to match your style perfectly.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3: Download & Apply -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="icon-container">
+            <i class="fas fa-download"></i>
+          </div>
+          <h3 class="step-title">Download & Apply</h3>
+          <p class="step-description">
+            Download your CV as a high-quality PDF or Word document. Share it with employers and start landing your dream job interviews today.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extra Features Section -->
+    <div class="extra-features" data-aos="fade-up" data-aos-delay="400">
+      <div class="text-center">
+        <span class="feature-badge">
+          <i class="fas fa-crown me-1"></i> Why Choose Us
+        </span>
+        <h3 class="extra-title">More Than Just a CV Builder</h3>
+      </div>
+      
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="benefit-item" data-aos="fade-up" data-aos-delay="450">
+            <div class="benefit-icon">
+              <i class="fas fa-magic"></i>
+            </div>
+            <div class="benefit-text">
+              <h6>ATS-Friendly Templates</h6>
+              <p>All templates optimized to pass applicant tracking systems</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="benefit-item" data-aos="fade-up" data-aos-delay="500">
+            <div class="benefit-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <div class="benefit-text">
+              <h6>12+ Professional Designs</h6>
+              <p>Modern, creative, and executive templates to choose from</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="benefit-item" data-aos="fade-up" data-aos-delay="550">
+            <div class="benefit-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="benefit-text">
+              <h6>Instant PDF Export</h6>
+              <p>Download your CV in seconds, ready to send to employers</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="benefit-item" data-aos="fade-up" data-aos-delay="600">
+            <div class="benefit-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="benefit-text">
+              <h6>100% Private & Secure</h6>
+              <p>Your data stays on your device, we never store your information</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="benefit-item" data-aos="fade-up" data-aos-delay="650">
+            <div class="benefit-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="benefit-text">
+              <h6>Mobile Responsive</h6>
+              <p>Build your CV on any device - desktop, tablet, or mobile</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="benefit-item" data-aos="fade-up" data-aos-delay="700">
+            <div class="benefit-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="benefit-text">
+              <h6>Expert Career Tips</h6>
+              <p>Professional advice to help you write a standout CV</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-container" data-aos="fade-up" data-aos-delay="750">
+      <div class="row">
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">
+              <span class="counter" data-target="50000">0</span>+
+            </div>
+            <div class="stat-label">Happy Users</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">
+              <span class="counter" data-target="98">0</span>%
+            </div>
+            <div class="stat-label">Success Rate</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">
+              <span class="counter" data-target="12">0</span>+
+            </div>
+            <div class="stat-label">Templates</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">
+              <span class="counter" data-target="10000">0</span>+
+            </div>
+            <div class="stat-label">CVs Created Daily</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <!-- <div class="cta-wrapper" data-aos="fade-up" data-aos-delay="800">
+      <a href="build-cv.html" class="btn-start">
+        <i class="fas fa-arrow-right"></i> Start Building Your CV Now
+        <i class="fas fa-sparkle"></i>
+      </a>
+    </div> -->
+  </div>
+</section>
+
+
+
+
+
+<!-- ========== CALL TO ACTION SECTION ========== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-container">
+      <!-- Badge -->
+      <div class="cta-badge" data-aos="fade-up">
+        <span><i class="fas fa-rocket"></i> Limited Time Offer</span>
+      </div>
+
+      <!-- Main Heading -->
+      <h2 class="cta-heading" data-aos="fade-up" data-aos-delay="100">
+        Ready to Build Your CV?
+      </h2>
+
+      <!-- Description -->
+      <p class="cta-description" data-aos="fade-up" data-aos-delay="200">
+        Join thousands of professionals who have already created their dream CV. Start building your professional resume today and land your next opportunity!
+      </p>
+
+      <!-- Start Now Button -->
+      <a href="buildcv.html" class="btn-start-now" id="buildcv" data-aos="fade-up" data-aos-delay="300">
+        <i class="fas fa-arrow-right"></i> Start Now
+        <i class="fas fa-sparkle"></i>
+      </a>
+
+      <!-- Additional Features Row -->
+      <div class="cta-features" data-aos="fade-up" data-aos-delay="400">
+        <div class="cta-feature-item">
+          <i class="fas fa-check-circle"></i>
+          <span>No Credit Card Required</span>
+        </div>
+        <div class="cta-feature-item">
+          <i class="fas fa-download"></i>
+          <span>Instant PDF Download</span>
+        </div>
+        <div class="cta-feature-item">
+          <i class="fas fa-palette"></i>
+          <span>12+ Professional Templates</span>
+        </div>
+      </div>
+
+      <!-- Stats Mini Row -->
+      <div class="cta-stats" data-aos="fade-up" data-aos-delay="500">
+        <div class="stat-mini">
+          <span class="stat-mini-number counter-mini" data-target="50000">0</span>
+          <div class="stat-mini-label">Happy Users</div>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-number counter-mini" data-target="98">0</span><span class="stat-mini-number">%</span>
+          <div class="stat-mini-label">Success Rate</div>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-number counter-mini" data-target="10000">0</span><span class="stat-mini-number">+</span>
+          <div class="stat-mini-label">CVs Created Daily</div>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-number counter-mini" data-target="4.9">0</span><span class="stat-mini-number">/5</span>
+          <div class="stat-mini-label">User Rating</div>
+        </div>
+      </div>
+
+      <!-- Decorative Divider -->
+      <div class="cta-divider" data-aos="fade-up" data-aos-delay="600"></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- ========== FOOTER SECTION WITH MIXED DARK BLUE & WHITE BACKGROUND ========== -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="footer-container">
+      <div class="row">
+        <!-- Column 1: Brand name + short description -->
+        <div class="col-lg-4 col-md-6 footer-col">
+          <div class="footer-brand">
+            <div class="footer-logo-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <span class="footer-brand-text">CVCraft</span>
+          </div>
+          <p class="footer-description">
+            Create professional, ATS-friendly resumes in minutes. Trusted by thousands of job seekers worldwide to land their dream jobs.
+          </p>
+          <!-- Optional: Trust badge -->
+          <div style="margin-top: 15px;">
+            <i class="fas fa-star" style="color: #FFD700;"></i>
+            <i class="fas fa-star" style="color: #FFD700;"></i>
+            <i class="fas fa-star" style="color: #FFD700;"></i>
+            <i class="fas fa-star" style="color: #FFD700;"></i>
+            <i class="fas fa-star" style="color: #FFD700;"></i>
+            <span style="color: #4a5568; margin-left: 8px; font-size: 0.85rem;">Rated 4.9/5</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick links (Home, Build CV, Templates) -->
+        <div class="col-lg-4 col-md-6 footer-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="buildcv.html" id="buildcv"><i class="fas fa-chevron-right"></i> Build CV</a></li>
+            <li><a href="templates.html" id="templates"><i class="fas fa-chevron-right"></i> Templates</a></li>
+            
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact or social links -->
+        <div class="col-lg-4 col-md-12 footer-col">
+          <h4 class="footer-title">Connect With Us</h4>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>support@cvcraft.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone-alt"></i>
+              <span>+1 (555) 123-4567</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>San Francisco, CA</span>
+            </div>
+          </div>
+          
+          <!-- Social Links -->
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+          
+          <!-- Newsletter signup (optional extra) -->
+          <div style="margin-top: 25px;">
+            <p style="color: #4a5568; font-size: 0.85rem; margin-bottom: 10px;">
+              <i class="fas fa-envelope-open-text"></i> Get tips & updates
+            </p>
+            <div class="input-group" style="max-width: 280px;">
+              <input type="email" class="form-control form-control-sm" placeholder="Your email" style="border-radius: 50px 0 0 50px; border: 1px solid rgba(10,28,61,0.2);">
+              <button class="btn btn-sm" style="background: #0A1C3D; color: white; border-radius: 0 50px 50px 0;" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom line with copyright -->
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 CVCraft. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AOS Animation Library -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Scroll Back Up Button -->
+<button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  (function() {
+    // ========== SCROLL BACK UP BUTTON ==========
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    
+    function updateScrollButton() {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('show');
+      } else {
+        scrollBtn.classList.remove('show');
+      }
+    }
+    
+    window.addEventListener('scroll', updateScrollButton);
+    updateScrollButton();
+    
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // ========== NAVBAR LINK HANDLERS ==========
+    // Build CV link -> redirect to build-cv.html
+    const buildCvNav = document.getElementById('buildCvLink');
+    if (buildCvNav) {
+      buildCvNav.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'build-cv.html';
+      });
+    }
+    
+    // Templates link -> scroll down a bit
+    const templatesNav = document.getElementById('templatesLink');
+    if (templatesNav) {
+      templatesNav.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 600,
+          behavior: 'smooth'
+        });
+      });
+    }
+    
+    // Home link -> scroll to top
+    const homeLink = document.querySelector('.nav-link.active');
+    if (homeLink) {
+      homeLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+    
+    // Brand click -> scroll to top
+    const brand = document.querySelector('.navbar-brand');
+    if (brand) {
+      brand.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+    
+    // ========== MOBILE MENU AUTO-CLOSE ==========
+    const navbarCollapse = document.getElementById('navbarMain');
+    const allNavLinks = document.querySelectorAll('.navbar-nav .nav-link, .btn-create-cv');
+    
+    allNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
+          const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+          if (bsCollapse) {
+            bsCollapse.hide();
+          }
+        }
+      });
+    });
+    
+    console.log('✅ Deep blue navbar (#0A1C3D) loaded successfully with white text');
+  })();
+
+
+
+
+
+   (function() {
+    // Hero section button handlers - ready for linking to other pages
+    const heroCreateBtn = document.getElementById('heroCreateBtn');
+    const heroTemplatesBtn = document.getElementById('heroTemplatesBtn');
+    
+    if (heroCreateBtn) {
+      heroCreateBtn.addEventListener('click', (e) => {
+        // The button already has href="build-cv.html"
+        // You can replace this with your actual CV builder page link later
+        console.log('Create CV button clicked - redirecting to CV builder page');
+      });
+    }
+    
+    if (heroTemplatesBtn) {
+      heroTemplatesBtn.addEventListener('click', (e) => {
+        // The button already has href="templates.html"
+        // You can replace this with your actual templates page link later
+        console.log('View Templates button clicked - redirecting to templates page');
+      });
+    }
+    
+    // Add a small animation on page load
+    window.addEventListener('load', () => {
+      console.log('✅ Hero section loaded with white & dark blue gradient background');
+      console.log('✅ Animated text and buttons ready');
+      console.log('✅ Buttons are linkable to build-cv.html and templates.html');
+    });
+  })();
+
+
+
+
+
+ // Initialize AOS animations
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Counter animation for stats
+  function animateCounters() {
+    const counters = document.querySelectorAll('.counter');
+    
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'));
+      let current = 0;
+      const increment = target / 80;
+      const updateCounter = () => {
+        if (current < target) {
+          current = Math.ceil(current + increment);
+          counter.textContent = current;
+          setTimeout(updateCounter, 20);
+        } else {
+          counter.textContent = target;
+        }
+      };
+      updateCounter();
+    });
+  }
+  
+  // Trigger counters when stats container comes into view
+  const statsContainer = document.querySelector('.stats-container');
+  let animated = false;
+  
+  const observerr = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        animateCounters();
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  if (statsContainer) {
+    observerr.observe(statsContainer);
+  }
+  
+  console.log('✅ How It Works section loaded with mixed dark blue & white background');
+  console.log('✅ 3 steps displayed with icons and animations');
+  console.log('✅ Extra features, stats, and CTA button added');
+
+
+
+
+
+
+   // Initialize AOS animations
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Counter animation for mini stats
+  function animateMiniCounters() {
+    const counters = document.querySelectorAll('.counter-mini');
+    
+    counters.forEach(counter => {
+      const target = parseFloat(counter.getAttribute('data-target'));
+      let current = 0;
+      const increment = target / 70;
+      
+      const updateCounter = () => {
+        if (current < target) {
+          current = current + increment;
+          if (target >= 1) {
+            counter.textContent = Math.floor(current);
+          } else {
+            counter.textContent = current.toFixed(1);
+          }
+          setTimeout(updateCounter, 20);
+        } else {
+          if (target >= 1) {
+            counter.textContent = Math.floor(target);
+          } else {
+            counter.textContent = target;
+          }
+        }
+      };
+      updateCounter();
+    });
+  }
+  
+  // Trigger counters when CTA section comes into view
+  const ctaSection = document.querySelector('.cta-section');
+  let countersAnimated = false;
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersAnimated) {
+        countersAnimated = true;
+        animateMiniCounters();
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  if (ctaSection) {
+    observer.observe(ctaSection);
+  }
+  
+  // Button click handler
+  const startNowBtn = document.getElementById('startNowBtn');
+  if (startNowBtn) {
+    startNowBtn.addEventListener('click', (e) => {
+      console.log('Start Now button clicked - redirecting to CV builder page');
+    });
+  }
+  
+  console.log('✅ Call to Action section loaded with mixed dark blue & white background');
+  console.log('✅ Centered heading, button, and additional features added');
+  console.log('✅ Animations and counters active');
+
+
+
+
+
+  // Initialize AOS animations
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Footer link handlers
+  const footerBuildCvLink = document.getElementById('footerBuildCvLink');
+  if (footerBuildCvLink) {
+    footerBuildCvLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.location.href = 'build-cv.html';
+      console.log('Footer Build CV link clicked');
+    });
+  }
+  
+  const footerTemplatesLink = document.getElementById('footerTemplatesLink');
+  if (footerTemplatesLink) {
+    footerTemplatesLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.location.href = 'templates.html';
+      console.log('Footer Templates link clicked');
+    });
+  }
+  
+  // Handle other footer links
+  const allFooterLinks = document.querySelectorAll('.footer-links a');
+  allFooterLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href === '#' || href === '') {
+        e.preventDefault();
+        console.log('Footer link clicked:', link.textContent.trim());
+      }
+    });
+  });
+  
+  // Newsletter subscription handler
+  const subscribeBtn = document.querySelector('.input-group button');
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('click', () => {
+      const emailInput = document.querySelector('.input-group input');
+      if (emailInput && emailInput.value) {
+        alert(`Thanks for subscribing! We'll send updates to ${emailInput.value}`);
+        emailInput.value = '';
+      } else {
+        alert('Please enter a valid email address');
+      }
+    });
+  }
+  
+  console.log('✅ Footer section loaded with mixed dark blue & white background');
+  console.log('✅ 3 columns: Brand, Quick Links, Contact & Social');
+  console.log('✅ Copyright notice added: © 2026 CVCraft. All rights reserved.');
+</script>
+</body>
+</html>
